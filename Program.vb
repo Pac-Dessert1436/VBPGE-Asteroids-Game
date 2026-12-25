@@ -1,6 +1,4 @@
 Imports VbPixelGameEngine
-Imports VbPixelGameEngine.PixelType
-Imports VbPixelGameEngine.Color
 
 Public NotInheritable Class Asteroids
     Inherits PixelGameEngine
@@ -27,6 +25,7 @@ Public NotInheritable Class Asteroids
     <DisposeField> Private sndMainTheme As SoundPlayer
 
     Protected Overrides Function OnUserCreate() As Boolean
+        Font = PgeFont.Cga()
         m_modelShip = New List(Of Vf2d) From {
             New Vf2d(0.0F, -5.0F),
             New Vf2d(-2.5F, +2.5F),
@@ -128,7 +127,7 @@ Public NotInheritable Class Asteroids
             ast.Y += ast.Dy * elapsedTime
             ast.Angle += 0.5F * elapsedTime
             WrapCoordinates(ast.X, ast.Y, ast.X, ast.Y)
-            DrawWireFrameModel(m_modelAstroid, ast.X, ast.Y, ast.Angle, ast.Size, FgYellow)
+            DrawWireFrameModel(m_modelAstroid, ast.X, ast.Y, ast.Angle, ast.Size, Color.FgYellow)
         Next
 
         Dim newAstroids As New List(Of SpaceObject)
@@ -190,7 +189,7 @@ Public NotInheritable Class Asteroids
             m_asteroids.Add(New SpaceObject(30 * MathF.Sin(m_player.Angle + HALF_PI),
                             30 * MathF.Cos(m_player.Angle + HALF_PI),
                             10 * MathF.Sin(m_player.Angle),
-                            10 * MathF.Cos(-m_player.Angle),    
+                            10 * MathF.Cos(-m_player.Angle),
                             16, 0))
         End If
         DrawWireFrameModel(m_modelShip, m_player.X, m_player.Y, m_player.Angle)
@@ -228,7 +227,7 @@ CheckExit:
     End Sub
 
     Private Overloads Function DrawVf2d(v As Vf2d) As Boolean
-        Return Draw(CInt(Fix(v.X)), CInt(Fix(v.Y)))
+        Return Draw(CInt(Fix(v.x)), CInt(Fix(v.y)))
     End Function
 
     Protected Overrides Function Draw(x As Integer, y As Integer) As Boolean
@@ -238,7 +237,10 @@ CheckExit:
         Return MyBase.Draw(x, y)
     End Function
 
-    Private Sub DrawWireFrameModel(vecModelCoordinates As List(Of Vf2d), x As Single, y As Single, Optional r As Single = 0.0F, Optional s As Single = 1.0F, Optional col As Color = FgWhite)
+    Private Sub DrawWireFrameModel(vecModelCoordinates As List(Of Vf2d),
+                                   x As Single, y As Single, Optional r As Single = 0.0F,
+                                   Optional s As Single = 1.0F,
+                                   Optional col As Color = Color.FgWhite)
         ' Create translated model vector of coordinate pairs
         Dim transformedCoordinates As New List(Of Vf2d)
         Dim verts = vecModelCoordinates.Count
@@ -249,35 +251,35 @@ CheckExit:
         ' Rotate
         For i = 0 To verts - 1
             transformedCoordinates(i) = New Vf2d(
-                vecModelCoordinates(i).X * MathF.Cos(r) - vecModelCoordinates(i).Y * MathF.Sin(r),
-                vecModelCoordinates(i).X * MathF.Sin(r) + vecModelCoordinates(i).Y * MathF.Cos(r)
+                vecModelCoordinates(i).x * MathF.Cos(r) - vecModelCoordinates(i).y * MathF.Sin(r),
+                vecModelCoordinates(i).x * MathF.Sin(r) + vecModelCoordinates(i).y * MathF.Cos(r)
             )
         Next
 
         ' Scale
         For i = 0 To verts - 1
             transformedCoordinates(i) = New Vf2d(
-                transformedCoordinates(i).X * s,
-                transformedCoordinates(i).Y * s
+                transformedCoordinates(i).x * s,
+                transformedCoordinates(i).y * s
             )
         Next
 
         ' Translate
         For i = 0 To verts - 1
             transformedCoordinates(i) = New Vf2d(
-                transformedCoordinates(i).X + x,
-                transformedCoordinates(i).Y + y
+                transformedCoordinates(i).x + x,
+                transformedCoordinates(i).y + y
             )
         Next
 
         ' Draw Closed Polygon
         For i = 0 To verts - 1
             Dim j = (i + 1) Mod verts
-            DrawLine(transformedCoordinates(i).X,
-                     transformedCoordinates(i).Y,
-                     transformedCoordinates(j).X,
-                     transformedCoordinates(j).Y,
-                     Solid,
+            DrawLine(transformedCoordinates(i).x,
+                     transformedCoordinates(i).y,
+                     transformedCoordinates(j).x,
+                     transformedCoordinates(j).y,
+                     PixelType.Solid,
                      col)
         Next
 

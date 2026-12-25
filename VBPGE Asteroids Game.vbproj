@@ -12,14 +12,11 @@
   <ItemGroup>
     <PackageReference Include="FieldDisposerVB.Generator" Version="1.0.5" />
     <PackageReference Include="RecGen" Version="2.2.0" />
-    <PackageReference Include="System.Drawing.Common" Version="10.0.7" />
-    <PackageReference Include="NAudio" Version="2.3.0" />
+    <PackageReference Include="NAudio" Version="3.4.0" />
+    <PackageReference Include="vbPixelGameEngine" Version="1.1.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="vbPixelGameEngine">
-      <HintPath>vbPixelGameEngine.dll</HintPath>
-    </Reference>
     <AdditionalFiles Include="Records.rec" />
   </ItemGroup>
 

@@ -12,7 +12,7 @@ A faithful re-creation of the classic Asteroids arcade game using [vbPixelGameEn
 - **Lives System**: Three lives to complete each level
 - **Score Tracking**: Earn points for destroying asteroids and completing levels
 
-> **Note**: The game is now production-ready with challenging gameplay mechanics.
+> **Note**: The game is now production-ready with challenging gameplay mechanics. Audio playback is supported _only_ on the Windows platform, using the latest version of the NAudio library.
 
 ## Controls
 
@@ -34,21 +34,22 @@ A faithful re-creation of the classic Asteroids arcade game using [vbPixelGameEn
 
 ## Technical Details
 
-- **Engine**: vbPixelGameEngine (PixelGameEngine port for Visual Basic)
-- **Language**: Visual Basic .NET 10.0
-- **Audio**: NAudio library for sound playback
-- **Resolution**: 400x300 pixels (fullscreen mode)
+- **Game Engine**: vbPixelGameEngine
+- **Language**: Visual Basic .NET
+- **Audio**: NAudio library for sound playback (Windows only)
+- **Resolution**: 400x300 pixels on fullscreen mode
 
 ## Getting Started
 
 ### Prerequisites
 
-- .NET 10.0 SDK or later
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later
 - Visual Studio 2026, Visual Studio Code, or other .NET-compatible IDE
 - Required NuGet packages:
     - **System.Drawing.Common**: 10.0.0 or later
-    - **NAudio**: 2.3.0 or later
+    - **NAudio**: 3.4.0 or later (only supports Windows)
     - [VB.NET Record Generator](https://github.com/VBAndCs/VB-Record-Source-Generator)
+    - **vbPixelGameEngine**: 1.1.0 or later
 
 ### Running the Game
 

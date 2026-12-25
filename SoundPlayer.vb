@@ -1,60 +1,63 @@
-Option Strict On
-Option Infer On
 Imports NAudio.Wave
 
 Public NotInheritable Class SoundPlayer
     Implements IDisposable
 
     Private ReadOnly reader As AudioFileReader
-    Private ReadOnly waveOut As WaveOutEvent
+    Private ReadOnly waveOut As WaveOut
     Private isLooping As Boolean = False
     Private disposedValue As Boolean
 
     Public Sub New(filename As String)
         reader = New AudioFileReader(filename)
-        waveOut = New WaveOutEvent
-        waveOut.Init(reader)
-
-        AddHandler waveOut.PlaybackStopped, AddressOf OnPlaybackStopped
+        If OperatingSystem.IsWindows() Then
+            waveOut = New WaveOut
+            waveOut.Init(reader)
+            AddHandler waveOut.PlaybackStopped, AddressOf OnPlaybackStopped
+        Else
+            Throw New NotSupportedException("SoundPlayer is not supported outside Windows platforms.")
+        End If
     End Sub
 
     Public Sub Play()
         If waveOut IsNot Nothing Then
             isLooping = False
-            reader.Position = 0
-            waveOut.Play()
+            If reader IsNot Nothing Then reader.Position = 0
+            If OperatingSystem.IsWindows() Then waveOut.Play()
         End If
     End Sub
 
     Public Sub PlayLooping()
         If waveOut IsNot Nothing Then
             isLooping = True
-            reader.Position = 0
-            waveOut.Play()
+            If reader IsNot Nothing Then reader.Position = 0
+            If OperatingSystem.IsWindows() Then waveOut.Play()
         End If
     End Sub
 
     Public Sub [Stop]()
         If waveOut IsNot Nothing Then
             isLooping = False
-            waveOut.Stop()
+            If OperatingSystem.IsWindows() Then waveOut.Stop()
         End If
     End Sub
 
     Public Sub OnPlaybackStopped(sender As Object, e As StoppedEventArgs)
         If isLooping AndAlso waveOut IsNot Nothing Then
             reader.Position = 0
-            waveOut.Play()
+            If OperatingSystem.IsWindows() Then waveOut.Play()
         End If
     End Sub
 
     Private Sub Dispose(disposing As Boolean)
         If Not disposedValue Then
             If disposing Then
-                If waveOut IsNot Nothing Then
-                    RemoveHandler waveOut.PlaybackStopped, AddressOf OnPlaybackStopped
+                If OperatingSystem.IsWindows() Then
+                    If waveOut IsNot Nothing Then
+                        RemoveHandler waveOut.PlaybackStopped, AddressOf OnPlaybackStopped
+                    End If
+                    waveOut?.Dispose()
                 End If
-                waveOut?.Dispose()
                 reader?.Dispose()
             End If
 
